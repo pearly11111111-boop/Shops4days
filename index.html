@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shops4days - Build your online store, design products and grow your business.">
+<title>Shops4days | Build. Create. Sell.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f7fc;
+  color: #202033;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px #00000008;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #242137;
+}
+
+.logo span {
+  color: #9874df;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #9874df;
+}
+
+.hero {
+  background: #191925;
+  color: white;
+  padding: 110px 8%;
+  text-align: center;
+}
+
+.tag {
+  color: #c6aaff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 65px);
+  max-width: 900px;
+  margin: auto;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: #c9c7d4;
+  margin: 25px auto;
+  max-width: 580px;
+  line-height: 1.8;
+}
+
+.button {
+  display: inline-block;
+  background: #a987ef;
+  color: #191925;
+  padding: 15px 27px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.button:hover {
+  background: #c3aafa;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #777;
+}
+
+section {
+  padding: 80px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  text-align: center;
+  color: #777;
+  margin-bottom: 45px;
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.feature {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px #2020330b;
+  transition: 0.2s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.emoji {
+  font-size: 35px;
+}
+
+.feature h3 {
+  margin: 18px 0 10px;
+}
+
+.feature p {
+  color: #777;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.steps {
+  background: #efecf8;
+}
+
+.step {
+  text-align: center;
+  padding: 20px;
+}
+
+.step-number {
+  background: #a987ef;
+  display: inline-flex;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.step p {
+  color: #777;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.join {
+  text-align: center;
+  background: #191925;
+  color: white;
+}
+
+.join p {
+  color: #ccc;
+  margin: 20px;
+}
+
+footer {
+  background: #11111a;
+  color: #aaa;
+  text-align: center;
+  padding: 30px;
+  font-size: 13px;
+}
+
+footer p {
+  margin-top: 10px;
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 80px 6%;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Shops4days<span>.</span></div>
+
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#join">Get started</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="tag">YOUR BUSINESS, YOUR WAY</div>
+
+  <h1>Everything you need to start selling online.</h1>
+
+  <p>
+    Create your store. Design your products.
+    Build your business. All in one place.
+  </p>
+
+  <a href="#join" class="button">Start selling →</a>
+
+  <a href="#features" class="button secondary">
+    Explore features
+  </a>
+</section>
+
+<section id="features">
+
+  <h2 class="section-title">
+    Everything in one platform.
+  </h2>
+
+  <p class="section-description">
+    Powerful tools to help you build your business.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="emoji">🏪</div>
+      <h3>Online Stores</h3>
+      <p>
+        Create and customise your own online store
+        with themes, layouts and product pages.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🎨</div>
+      <h3>Print Studio</h3>
+      <p>
+        Design products, upload artwork and
+        create personalised merchandise.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">📦</div>
+      <h3>Order Management</h3>
+      <p>
+        Manage customer orders, inventory
+        and product fulfilment.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">📊</div>
+      <h3>Analytics</h3>
+      <p>
+        Monitor sales and understand your
+        store's performance.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">👥</div>
+      <h3>Customer Management</h3>
+      <p>
+        Organise customer information and
+        manage your growing audience.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🌐</div>
+      <h3>Multiple Stores</h3>
+      <p>
+        Manage multiple online shops
+        from one seller account.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="steps" id="how">
+
+  <h2 class="section-title">How it works</h2>
+
+  <p class="section-description">
+    Three steps to get started.
+  </p>
+
+  <div class="features">
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Create an account</h3>
+      <p>
+        Join Shops4days and set up
+        your seller profile.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Build your store</h3>
+      <p>
+        Choose a design, customise it
+        and add your products.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Start selling</h3>
+      <p>
+        Publish your store and
+        welcome your customers.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="join" id="join">
+
+  <h2 class="section-title">
+    Your business starts here.
+  </h2>
+
+  <p>
+    Build something amazing with Shops4days.
+  </p>
+
+  <button
+    class="button"
+    onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+    Discover Shops4days →
+  </button>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 Shops4days. All rights reserved.
+  <p>Build. Create. Sell.</p>
+</footer>
+
+</body>
+</html>
