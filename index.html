@@ -417,5 +417,110 @@ footer p {
   );
 </script>
 
+  
+<!-- Shops4days Account System -->
+<section id="account" style="max-width:450px;margin:40px auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #0001;font-family:Arial,sans-serif;">
+  <h2 style="text-align:center;color:#7045b8;">Shops4days Account</h2>
+  <p style="text-align:center;">Create an account or log in to continue.</p>
+
+  <div style="display:flex;gap:10px;margin:20px 0;">
+    <button id="showSignup" type="button">Sign Up</button>
+    <button id="showLogin" type="button">Log In</button>
+  </div>
+
+  <form id="signupForm">
+    <input id="signupEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <input id="signupPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <button type="submit" style="width:100%;padding:13px;background:#7045b8;color:white;border:0;border-radius:8px;">Create Account</button>
+  </form>
+
+  <form id="loginForm" hidden>
+    <input id="loginEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <input id="loginPassword" type="password" placeholder="Password" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <button type="submit" style="width:100%;padding:13px;background:#7045b8;color:white;border:0;border-radius:8px;">Log In</button>
+  </form>
+
+  <div id="accountStatus" role="status" style="margin-top:15px;text-align:center;"></div>
+
+  <div id="loggedInArea" hidden style="text-align:center;">
+    <p id="welcomeMessage"></p>
+    <button id="logoutButton" type="button">Log Out</button>
+  </div>
+</section>
+
+<script>
+  const signupForm = document.getElementById("signupForm");
+  const loginForm = document.getElementById("loginForm");
+  const statusBox = document.getElementById("accountStatus");
+  const loggedInArea = document.getElementById("loggedInArea");
+
+  document.getElementById("showSignup").onclick = () => {
+    signupForm.hidden = false;
+    loginForm.hidden = true;
+    statusBox.textContent = "";
+  };
+
+  document.getElementById("showLogin").onclick = () => {
+    signupForm.hidden = true;
+    loginForm.hidden = false;
+    statusBox.textContent = "";
+  };
+
+  signupForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    statusBox.textContent = "Creating your account...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: document.getElementById("signupEmail").value,
+      password: document.getElementById("signupPassword").value
+    });
+
+    if (error) {
+      statusBox.textContent = error.message;
+    } else {
+      statusBox.textContent = data.session
+        ? "Account created successfully!"
+        : "Account created! Check your email to confirm your address.";
+    }
+  });
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    statusBox.textContent = "Logging in...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: document.getElementById("loginEmail").value,
+      password: document.getElementById("loginPassword").value
+    });
+
+    statusBox.textContent = error ? error.message : "Login successful!";
+  });
+
+  document.getElementById("logoutButton").onclick = async () => {
+    const { error } = await supabaseClient.auth.signOut();
+    statusBox.textContent = error ? error.message : "You have logged out.";
+  };
+
+  async function updateAccount() {
+    const { data } = await supabaseClient.auth.getSession();
+    const session = data.session;
+
+    loggedInArea.hidden = !session;
+    signupForm.hidden = !!session;
+    loginForm.hidden = !!session;
+
+    if (session) {
+      document.getElementById("welcomeMessage").textContent =
+        "Logged in as " + session.user.email;
+    }
+  }
+
+  supabaseClient.auth.onAuthStateChange(() => {
+    updateAccount();
+  });
+
+  updateAccount();
+</script>
+
 </body>
 </html>
