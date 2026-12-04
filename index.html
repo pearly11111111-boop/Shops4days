@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -403,6 +402,20 @@ footer p {
   © 2026 Shops4days. All rights reserved.
   <p>Build. Create. Sell.</p>
 </footer>
+
+  
+<!-- Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = " https://pearly11111111-boop.github.io/Shops4days/";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uYSza1bykS_FIO-N8gN3Q_HGRSzMpD";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+</script>
 
 </body>
 </html>
