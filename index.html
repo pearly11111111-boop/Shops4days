@@ -243,11 +243,14 @@ footer p {
 <header>
   <div class="logo">Shops4days<span>.</span></div>
 
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#join">Get started</a>
-  </nav>
+  
+<nav>
+  <a href="#features">Features</a>
+  <a href="#how">How it works</a>
+  <button id="navLogin" class="button" type="button">Log in</button>
+  <button id="navSignup" class="button" type="button">Sign up</button>
+</nav>
+
 </header>
 
 <main>
@@ -419,7 +422,11 @@ footer p {
 
   
 <!-- Shops4days Account System -->
-<section id="account" style="max-width:450px;margin:40px auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #0001;font-family:Arial,sans-serif;">
+
+<section id="account" hidden style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 30px);max-width:450px;max-height:85vh;overflow-y:auto;padding:25px;background:white;border-radius:18px;box-shadow:0 10px 50px #0005;z-index:10000;font-family:Arial,sans-serif;">
+
+<button id="closeAccount" type="button" style="float:right;border:0;background:transparent;font-size:24px;cursor:pointer;">&times;</button>
+
   <h2 style="text-align:center;color:#7045b8;">Shops4days Account</h2>
   <p style="text-align:center;">Create an account or log in to continue.</p>
 
@@ -520,6 +527,21 @@ footer p {
   });
 
   updateAccount();
+  
+  document.getElementById("navLogin").onclick = () => {
+    document.getElementById("account").hidden = false;
+    document.getElementById("showLogin").click();
+  };
+
+  document.getElementById("navSignup").onclick = () => {
+    document.getElementById("account").hidden = false;
+    document.getElementById("showSignup").click();
+  };
+
+  document.getElementById("closeAccount").onclick = () => {
+    document.getElementById("account").hidden = true;
+  };
+
 </script>
 
 </body>
