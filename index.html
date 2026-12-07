@@ -436,6 +436,14 @@ footer p {
   </div>
 
   <form id="signupForm">
+    
+<label for="accountType">I want to:</label>
+<select id="accountType" required style="width:100%;padding:12px;margin:8px 0;">
+  <option value="">Choose account type</option>
+  <option value="buyer">Shop as a buyer</option>
+  <option value="seller">Sell products as a seller</option>
+</select>
+
     <input id="signupEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
     <input id="signupPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
     <button type="submit" style="width:100%;padding:13px;background:#7045b8;color:white;border:0;border-radius:8px;">Create Account</button>
@@ -477,10 +485,19 @@ footer p {
     event.preventDefault();
     statusBox.textContent = "Creating your account...";
 
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: document.getElementById("signupEmail").value,
-      password: document.getElementById("signupPassword").value
-    });
+   
+const accountType = document.getElementById("accountType").value;
+
+const { data, error } = await supabaseClient.auth.signUp({
+  email: document.getElementById("signupEmail").value,
+  password: document.getElementById("signupPassword").value,
+  options: {
+    data: {
+      account_type: accountType
+    }
+  }
+});
+
 
     if (error) {
       statusBox.textContent = error.message;
